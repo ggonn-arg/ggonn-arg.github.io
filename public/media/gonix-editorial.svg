@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs><pattern id="dot" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#0d2159" opacity=".17"/></pattern></defs>
+  <path fill="#dbe2f2" d="M0 0h1440v900H0z"/>
+  <path fill="url(#dot)" d="M0 0h1440v900H0z"/>
+  <path d="M0 30h1440M0 870h1440M42 0v900m1356-900v900M760 30v840" fill="none" stroke="#112457" stroke-width="2" opacity=".45"/>
+  <path fill="#142e83" d="M43 31h716v838H43z"/>
+  <path fill="#0b225f" d="M43 680 705 32h54v837H43z"/>
+  <path fill="#3655bd" d="M43 676 699 32h44L43 728z"/>
+  <path d="M83 175h659M83 734h659" fill="none" stroke="#c1ceff" stroke-opacity=".54"/>
+  <text x="72" y="511" fill="#edf2ff" font-family="Impact, Arial Narrow, sans-serif" font-size="250" letter-spacing="-7">GONIX</text>
+  <text x="88" y="559" fill="#aebff2" font-family="monospace" font-size="19" letter-spacing="5">WINDOWS / POWERSHELL</text>
+  <g fill="none" stroke="#0b1b4d" stroke-width="2">
+  <path d="M935 442h185v130H965zm39-46h185v130m-145-176h184v130" opacity=".6"/>
+  <path d="M915 570h212l118-119m-212 0v216m76-274 118 206m-252-47 286 1" opacity=".36"/>
+  <circle cx="1058" cy="494" r="136" stroke-dasharray="3 8" opacity=".64"/>
+  <circle cx="1058" cy="494" r="196" stroke-dasharray="2 9" opacity=".44"/>
+  <path d="M818 494h476m-236-244v489" opacity=".31"/>
+</g><g fill="#1037be"><circle cx="1058" cy="494" r="6"/><circle cx="1120" cy="570" r="5"/><circle cx="1198" cy="350" r="5"/><circle cx="935" cy="442" r="5"/></g>
+  <path fill="#0b1b4d" d="M1190 738h103v3h-103zM1253 751h40v3h-40zM87 795h108v4H87z"/>
+</svg>

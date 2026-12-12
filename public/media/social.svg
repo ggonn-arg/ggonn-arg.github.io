@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+  <path id="tile" d="M17 3h30a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H17A14 14 0 0 1 3 47V17A14 14 0 0 1 17 3Z"/>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#ebf2ff"/><stop offset=".24" stop-color="#758aaf"/>
+    <stop offset=".5" stop-color="#303d60"/><stop offset=".72" stop-color="#151f39"/>
+    <stop offset=".91" stop-color="#6589de"/><stop offset="1" stop-color="#bccff4"/>
+  </linearGradient>
+  <linearGradient id="edge" x2=".3" y2="1">
+    <stop stop-color="#d9e9ff"/><stop offset=".44" stop-color="#1b3b8d"/><stop offset=".75" stop-color="#0e1b39"/><stop offset="1" stop-color="#6a95ff"/>
+  </linearGradient>
+  <linearGradient id="key" x2="1" y2="1">
+    <stop stop-color="#0c1328"/><stop offset=".66" stop-color="#070c18"/><stop offset="1" stop-color="#121e3b"/>
+  </linearGradient>
+  <radialGradient id="light"><stop stop-color="#476bcf" stop-opacity=".8"/><stop offset=".5" stop-color="#203988" stop-opacity=".54"/><stop offset="1" stop-color="#0b1127" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="2.6"/></filter>
+</defs>
+  <rect width="1200" height="630" fill="#090a10"/>
+  <ellipse cx="910" cy="318" rx="490" ry="440" fill="url(#light)"/>
+  <g fill="#f2f2ef" font-family="Impact, Arial Narrow, sans-serif" font-size="151" letter-spacing="-2">
+    <text x="58" y="275">GONZALO</text>
+    <text x="58" y="424">MORALES<tspan fill="#a3b9ff">.</tspan></text>
+  </g>
+  <g transform="translate(922 306) rotate(-16) skewX(-8) scale(6.45 5.7) translate(-32 -32)">
+    <use href="#tile" fill="#02050e" transform="translate(3 7)" opacity=".85" filter="url(#shadow)"/>
+    <use href="#tile" transform="translate(4 6)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(3.6666666666666665 5.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(3.3333333333333335 5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(3 4.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(2.6666666666666665 4)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(2.3333333333333335 3.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(2 3)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(1.6666666666666667 2.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(1.3333333333333333 2)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(1 1.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(0.6666666666666666 1)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/><use href="#tile" transform="translate(0.3333333333333333 0.5)" fill="url(#edge)" stroke="#122a64" stroke-width=".19"/>
+    <use href="#tile" fill="url(#face)" stroke="#b8ceff" stroke-width=".28"/>
+    <path d="m18 23 10 9-10 9m17 0h11" fill="none" stroke="#92aee1" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.35" transform="translate(.09 .24)"/>
+    <path d="m18 23 10 9-10 9m17 0h11" fill="none" stroke="url(#key)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  </g>
+  <path d="M65 532h1069" stroke="#b4c3ff" stroke-opacity=".32"/>
+</svg>
