@@ -1,55 +1,668 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="google-adsense-account" content="ca-pub-8497484963386778">
-    <meta name="description" content="Official website and open-source projects by ggonn-arg.">
-    <title>ggonn-arg | Open Source Projects</title>
+
+    <title>ggonn-arg | Open Source Software & Projects</title>
+
+    <meta name="description" content="Open-source software projects by Gonzalo Morales, including Gonix, a free Windows customization, debloating and optimization tool.">
+
+    <meta name="author" content="Gonzalo Morales">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0d1117">
+
+    <link rel="canonical" href="https://ggonn-arg.github.io/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ggonn-arg | Open Source Projects">
+    <meta property="og:description" content="Free and open-source software, documentation and development projects.">
+    <meta property="og:url" content="https://ggonn-arg.github.io/">
+
     <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0d1117;
+            --surface: #161b22;
+            --border: #30363d;
+            --text: #e6edf3;
+            --muted: #aab4c0;
+            --accent: #58a6ff;
+            --green: #3fb950;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: #0d1117;
-            color: #e6edf3;
-            font-family: system-ui, sans-serif;
-            max-width: 800px;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system,
+                         BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1100px, 92%);
             margin: auto;
-            padding: 60px 24px;
         }
-        article {
-            background: #161b22;
-            border: 1px solid #30363d;
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 20px 0;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        .brand {
+            color: var(--text);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hero {
+            padding: 85px 0 65px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: .85rem;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin: 18px 0;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .hero p {
+            max-width: 720px;
+            font-size: 1.15rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .primary {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        section {
+            padding: 38px 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 24px;
-            margin: 30px 0;
+            padding: 28px;
         }
-        a { color: #58a6ff; }
-        p { line-height: 1.7; }
-        footer { color: #8b949e; }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 4px 13px;
+            font-size: .8rem;
+        }
+
+        .terminal {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: #e6edf3;
+            color: #0d1117;
+            font-family: monospace;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        details {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 0;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions .button {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav {
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header>
-        <h1>ggonn-arg</h1>
-        <p>Open-source software and development projects.</p>
-    </header>
-    <main>
-        <h2>Featured projects</h2>
-        <article>
-            <h3>Gonix</h3>
-            <p>Free and open-source Windows 10 and 11 
-            optimization tool with PowerShell tweaks,
-            customization and debloating features.</p>
-            <a href="/gonix/">Official Gonix website</a>
+
+<header>
+    <nav class="container" aria-label="Main navigation">
+        <a class="brand" href="/">ggonn-arg</a>
+
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="#espanol" lang="es">Español</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">OPEN SOURCE DEVELOPMENT</span>
+
+        <h1>Software built for<br>control and transparency.</h1>
+
+        <p>
+            Welcome to my open-source development portal.
+            Explore free software projects focused on system
+            customization, practical tools, privacy and
+            transparent development.
+        </p>
+
+        <div class="actions">
+            <a class="button primary" href="#projects">
+                Explore projects
+            </a>
+
+            <a class="button"
+               href="https://github.com/ggonn-arg">
+                GitHub profile
+            </a>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured project</h2>
+
+        <article class="card">
+
+            <div class="terminal" aria-hidden="true">&gt;_</div>
+
+            <h2>Gonix</h2>
+
+            <span class="tag">Free & Open Source</span>
+
             <p>
-                <a href="https://github.com/ggonn-arg/gonix">
-                    View source code on GitHub
-                </a>
+                Gonix is a Windows customization and optimization
+                tool designed to help users manage their operating
+                system through configurable PowerShell tweaks.
             </p>
+
+            <p>
+                Its purpose is to give users more control over
+                Windows settings, unnecessary applications,
+                privacy preferences and system configuration.
+            </p>
+
+            <div class="actions">
+                <a class="button primary" href="/gonix/">
+                    Visit Gonix
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/releases">
+                    Downloads
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix">
+                    Source code
+                </a>
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Windows Debloating</h3>
+                    <p>
+                        Review unnecessary applications and
+                        optional Windows components before
+                        deciding which changes to apply.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>System Customization</h3>
+                    <p>
+                        Explore configurable system settings
+                        and PowerShell tweaks according to
+                        your preferences.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Privacy Controls</h3>
+                    <p>
+                        Review supported Windows privacy
+                        settings and choose changes that
+                        meet your needs.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Transparent Development</h3>
+                    <p>
+                        Inspect the public source code,
+                        documentation and release history
+                        before installing the software.
+                    </p>
+                </div>
+
+            </div>
+
         </article>
-    </main>
-    <footer>
-        <p>Developed by Gonzalo Morales.</p>
-        <a href="https://github.com/ggonn-arg">GitHub profile</a>
-    </footer>
+    </section>
+
+    <section id="documentation">
+        <h2>Documentation and responsible use</h2>
+
+        <div class="card">
+
+            <h3>Before using Gonix</h3>
+
+            <p>
+                System optimization tools can modify important
+                Windows settings. Review the documentation,
+                check compatibility and back up important data
+                before applying changes.
+            </p>
+
+            <p>
+                Performance results depend on hardware,
+                Windows configuration and the modifications
+                selected. Gonix does not guarantee specific
+                FPS improvements or performance gains.
+            </p>
+
+            <h3>System compatibility</h3>
+
+            <p>
+                Gonix is designed for Windows 10 and Windows 11.
+                Consult the current release documentation for
+                specific requirements, supported features and
+                known limitations.
+            </p>
+
+            <div class="actions">
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix#readme">
+                    Read documentation
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/releases">
+                    Release notes
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About the developer</h2>
+
+        <div class="card">
+            <h3>Gonzalo Morales</h3>
+
+            <p>
+                Software development student and independent
+                developer interested in open-source software,
+                Windows customization, automation and cybersecurity.
+            </p>
+
+            <p>
+                My goal is to develop useful tools with accessible
+                documentation, transparent source code and respect
+                for user privacy.
+            </p>
+
+            <p>
+                Gonix is an independent project and is not
+                affiliated with or endorsed by Microsoft.
+            </p>
+
+            <a href="https://github.com/ggonn-arg">
+                View my GitHub profile
+            </a>
+        </div>
+    </section>
+
+    <section id="privacy">
+        <h2>Privacy and transparency</h2>
+
+        <div class="card">
+            <p>
+                User privacy is an important part of the project.
+                The privacy policy explains how Gonix and this
+                website handle local information, analytics,
+                third-party services and advertising-related
+                privacy choices.
+            </p>
+
+            <p>
+                Advertising is not currently active.
+                Any future advertising integration will require
+                appropriate privacy controls and policy updates.
+            </p>
+
+            <div class="actions">
+                <a class="button" href="/privacy.html">
+                    Privacy policy
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/blob/main/PRIVACY.md">
+                    Software privacy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Frequently asked questions</h2>
+
+        <div class="card">
+
+            <details>
+                <summary>Is Gonix free?</summary>
+                <p>
+                    Yes. Gonix is a free and open-source project.
+                    Its source code and public releases are
+                    available on GitHub.
+                </p>
+            </details>
+
+            <details>
+                <summary>Does Gonix support Windows 11?</summary>
+                <p>
+                    Gonix is designed for Windows 10 and Windows 11.
+                    Check the latest release documentation for
+                    compatibility details.
+                </p>
+            </details>
+
+            <details>
+                <summary>Will Gonix increase my FPS?</summary>
+                <p>
+                    Results vary by computer and configuration.
+                    No specific FPS increase is guaranteed.
+                </p>
+            </details>
+
+            <details>
+                <summary>Where can I download Gonix?</summary>
+                <p>
+                    Use the official Gonix website or its
+                    GitHub Releases page.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can I report bugs or suggest improvements?</summary>
+                <p>
+                    Yes. You can use the GitHub Issues section
+                    to report reproducible problems or suggest
+                    improvements.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I review the source code?</summary>
+                <p>
+                    The public GitHub repository contains the
+                    source code, documentation and development
+                    history.
+                </p>
+            </details>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact and community</h2>
+
+        <div class="card">
+            <p>
+                Feedback, bug reports and contributions help
+                improve open-source projects.
+            </p>
+
+            <p>
+                Please avoid sharing personal information,
+                credentials or sensitive diagnostic logs
+                in public issue reports.
+            </p>
+
+            <div class="actions">
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/issues">
+                    Report an issue
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg">
+                    GitHub profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="espanol" lang="es">
+        <span class="eyebrow">ESPAÑOL</span>
+
+        <h2>Proyectos de código abierto</h2>
+
+        <div class="card">
+
+            <p>
+                Bienvenido a mi portal de desarrollo de software
+                libre y de código abierto. Soy Gonzalo Morales,
+                estudiante de desarrollo de software interesado
+                en la automatización y la ciberseguridad.
+            </p>
+
+            <h3>Gonix</h3>
+
+            <p>
+                Gonix es una herramienta gratuita de personalización
+                y optimización para Windows 10 y Windows 11.
+                Permite revisar aplicaciones innecesarias,
+                configuraciones del sistema y preferencias de
+                privacidad mediante ajustes de PowerShell.
+            </p>
+
+            <h3>Uso responsable</h3>
+
+            <p>
+                Antes de aplicar modificaciones, revisá la
+                documentación, comprobá la compatibilidad y
+                realizá una copia de seguridad de tus datos.
+                Los resultados de rendimiento pueden variar
+                según el equipo y su configuración.
+            </p>
+
+            <h3>Privacidad y soporte</h3>
+
+            <p>
+                Podés consultar el código fuente, revisar las
+                versiones disponibles, informar problemas y
+                conocer cómo se gestionan los datos del programa
+                y del sitio web.
+            </p>
+
+            <div class="actions">
+                <a class="button primary" href="/gonix/">
+                    Web oficial de Gonix
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/releases">
+                    Descargas
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix">
+                    Documentación y código fuente
+                </a>
+
+                <a class="button" href="/privacy.html#spanish">
+                    Política de privacidad
+                </a>
+
+                <a class="button"
+                   href="https://github.com/ggonn-arg/gonix/issues">
+                    Informar un problema
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <strong>ggonn-arg</strong>
+
+        <p>
+            Developed by Gonzalo Morales.<br>
+            Independent open-source software projects.
+        </p>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/gonix/">Gonix</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/privacy.html#spanish" lang="es">Privacidad</a>
+            <a href="#contact">Contact</a>
+            <a href="https://github.com/ggonn-arg">GitHub</a>
+        </div>
+
+        <p>© 2026 Gonzalo Morales.</p>
+
+    </div>
+</footer>
+
 </body>
 </html>
