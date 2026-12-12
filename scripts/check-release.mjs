@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile, writeFile, mkdir, stat } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
 const origin = new URL(process.argv[2] ?? 'http://127.0.0.1:4173')
+const outputFile = process.argv[3] ?? 'artifacts/final/static-audit.json'
 const production = 'https://ggonn-arg.github.io'
 const linkedIn = 'https://www.linkedin.com/in/gonzalo-morales-29500816a/'
 const paths = ['/', '/es/', '/projects/gonix/', '/es/projects/gonix/']
@@ -31,6 +32,9 @@ for (const path of paths) {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
   assert(schema['@graph'].find((item) => item['@type'] === 'Person').sameAs.includes(linkedIn), path)
   assert(html.includes('id="main"'), path)
+  const privacyAnchor = language === 'es' ? 'spanish' : 'english'
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0]
+  assert(footer?.includes(`href="/privacy.html#${privacyAnchor}"`), `${path} footer privacy link`)
   assert([...html.matchAll(/<img\b[^>]*>/g)].every(([tag]) => /\balt="[^"]*"/.test(tag)), path)
   assert(!/<iframe\b|href="(?:javascript|file):/i.test(html), path)
   pages.set(path, html)
@@ -55,6 +59,7 @@ const privacy = await privacyResponse.text()
 assert(privacy.includes('Privacy on the portfolio') && privacy.includes('Privacidad en el portfolio'))
 const adsResponse = await fetch(new URL('/ads.txt', origin))
 assert.equal(adsResponse.status, 200)
+assert.match(adsResponse.headers.get('content-type') ?? '', /^text\/plain(?:\s*;|$)/i)
 assert.deepEqual(Buffer.from(await adsResponse.arrayBuffer()), await readFile('ads.txt'))
 output.status['/privacy.html'] = privacyResponse.status
 output.status['/ads.txt'] = adsResponse.status
@@ -102,6 +107,6 @@ output.distribution = {
   files: files.length,
   bytes: (await Promise.all(files.map(async (entry) => (await stat(join(entry.parentPath, entry.name))).size))).reduce((total, size) => total + size, 0),
 }
-await mkdir('artifacts/final', { recursive: true })
-await writeFile('artifacts/final/static-audit.json', JSON.stringify(output, null, 2) + '\n')
+await mkdir(dirname(outputFile), { recursive: true })
+await writeFile(outputFile, JSON.stringify(output, null, 2) + '\n')
 console.log(`Passed: static routes, 404, metadata, ${assets.size} internal destinations, image dimensions and distribution checks.`)

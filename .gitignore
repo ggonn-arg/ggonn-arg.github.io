@@ -13,6 +13,7 @@ dist-ssr
 *.local
 /backups/
 /artifacts/
+/PORTFOLIO_ADSENSE_READINESS.md
 /resources/
 .env
 .env.*
