@@ -77,6 +77,7 @@ function render(page: Page) {
     ],
   }).replace(/</g, '\\u003c')
   const verification = [
+    '<meta name="google-adsense-account" content="ca-pub-8497484963386778">',
     profile.verification.google &&
       `<meta name="google-site-verification" content="${escape(profile.verification.google)}">`,
     profile.verification.bing &&

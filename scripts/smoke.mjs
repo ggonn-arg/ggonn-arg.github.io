@@ -14,6 +14,7 @@ const profile = await mkdtemp(join(tmpdir(), 'portfolio-chrome-'))
 const errors = []
 const exceptions = new Map()
 const badResources = []
+const unexpectedRequests = new Set()
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml' }
 const server = createServer(async (req, res) => {
   try {
@@ -139,6 +140,12 @@ try {
     if (message.method === 'Runtime.exceptionRevoked') exceptions.delete(message.params.exceptionId)
     if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') errors.push(message.params.args.map(({ value, description }) => value ?? description).join(' '))
     if (message.method === 'Log.entryAdded' && message.params.entry.source === 'security' && message.params.entry.level === 'error') errors.push(message.params.entry.text)
+    if (message.method === 'Network.requestWillBeSent') {
+      const url = new URL(message.params.request.url)
+      if (/^https?:$/.test(url.protocol) && url.origin !== origin && url.origin !== 'https://api.github.com') {
+        unexpectedRequests.add(url.origin)
+      }
+    }
     if (message.method === 'Network.responseReceived') {
       const { response, type } = message.params
       const expected404 = type === 'Document' && response.url === `${origin}/missing-release-test/` && response.status === 404
@@ -201,7 +208,7 @@ try {
     const reduced = { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }
     await send('Emulation.setEmulatedMedia', reduced)
     const noOverflow = 'document.documentElement.scrollWidth <= innerWidth'
-    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 1024], [390, 844]]) {
+    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 1024], [390, 844], [320, 720]]) {
       await metrics(width, height, width < 800)
       for (const path of ['/projects/gonix/', '/es/projects/gonix/']) {
         await go(path)
@@ -301,6 +308,7 @@ try {
     await eventually("location.pathname === '/es/' && document.querySelector('.intro-enter') && !location.search", 'replay from the Spanish case returns to the Spanish home')
     assert.deepEqual([...errors, ...exceptions.values()], [])
     assert.deepEqual(badResources, [])
+    assert.deepEqual([...unexpectedRequests], [], 'Unexpected third-party requests')
     await mkdir('artifacts/final', { recursive: true })
     await writeFile('artifacts/final/chromium-runtime.json', JSON.stringify(results, null, 2) + '\n')
     console.log('Passed: case viewport matrix, accessible names, audio, reading progress, hidden and offscreen rendering, WebGL release and repeated replay.')
@@ -329,7 +337,7 @@ try {
     await capture('intro-handoff')
     await eventually(hasPhase('metal'), 'opening finishes rebuilding')
     await stopRecording()
-    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 1024], [390, 844]]) {
+    for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 768], [768, 1024], [390, 844], [320, 720]]) {
       await metrics(width, height, width < 800)
       await go('/')
       await eventually("document.documentElement.classList.contains('enhanced') && !document.querySelector('.intro')", 'ready home')
@@ -631,10 +639,11 @@ window.fetch = (input, init) => String(input).startsWith('https://api.github.com
     assert(await evaluate(`!!document.querySelector('a[href="/es/projects/gonix/"]')`))
     assert.deepEqual([...errors, ...exceptions.values()], [])
     assert.deepEqual(badResources, [])
+    assert.deepEqual([...unexpectedRequests], [], 'Unexpected third-party requests')
     for (const path of ['/robots.txt', '/sitemap.xml', '/media/social.png', '/media/gonix-social.png']) assert((await fetch(origin + path)).ok, path)
     browser.kill()
     await exportRecordings(directory)
-    console.log('Passed: opening and reload, shader and reversible scroll, real website hover and shared-art transition, five viewports EN/ES, CLI gallery and keyboard lightbox, all motion modes with reload and system override, Replay Intro, 404, LinkedIn URL, touch, sound, GitHub, no-WebGL, no-JS and console.')
+    console.log('Passed: opening and reload, shader and reversible scroll, real website hover and shared-art transition, six viewports EN/ES, CLI gallery and keyboard lightbox, all motion modes with reload and system override, Replay Intro, 404, LinkedIn URL, touch, sound, GitHub, no-WebGL, no-JS and console.')
   }
 } finally {
   socket?.close()
